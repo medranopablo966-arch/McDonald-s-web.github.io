@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's Futurista - Viaje Cósmico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: radial-gradient(circle at center, #0c0c0c 0%, #000033 100%);
+            color: #00ffcc;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            transition: background 1s ease;
+        }
+        
+        /* Fondo cósmico con nebulosa */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url('https://via.placeholder.com/2000x2000/000033/000066?text=Nebulosa+Cosmica'),
+                radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+                radial-gradient(2px 2px at 40px 70px, #ff00cc, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ffff00, transparent);
+            background-repeat: no-repeat, repeat, repeat, repeat;
+            background-size: cover, 100px 100px, 100px 100px, 100px 100px;
+            animation: float 25s infinite linear, pulse 15s infinite ease-in-out;
+            opacity: 0.5;
+            z-index: -2;
+        }
+        
+        /* Modo galaxia */
+        body.galaxy-mode {
+            background: radial-gradient(circle at center, #1a0033 0%, #000066 100%);
+        }
+        
+        /* Planetas flotantes */
+        .cosmic-planets {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            background-size: cover;
+            animation: orbit 60s infinite linear;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        .planet1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+            background-image: url('https://via.placeholder.com/150/000066/ff00cc?text=Planeta+1');
+            animation-duration: 80s;
+        }
+        
+        .planet2 {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            right: 10%;
+            background-image: url('https://via.placeholder.com/100/003300/00ffcc?text=Planeta+2');
+            animation-duration: 50s;
+            animation-direction: reverse;
+        }
+        
+        .planet3 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            left: 40%;
+            background-image: url('https://via.placeholder.com/200/330000/ff9900?text=Planeta+3');
+            animation-duration: 100s;
+        }
+        
+        /* Meteoritos */
+        .meteor {
+            position: fixed;
+            width: 10px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff;
+            animation: meteor 3s linear infinite;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        @keyframes meteor {
+            0% { transform: translate(100vw, -100px) rotate(-45deg); opacity: 0.4; }
+            50% { opacity: 0.8; }
+            100% { transform: translate(-100px, 100vh) rotate(-45deg); opacity: 0; }
+        }
+        
+        @keyframes orbit {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(50px, 50px) rotate(360deg); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Mensaje de bienvenida minimalista con teletransporte */
+        .welcome-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            animation: fadeOut 3s forwards;
+        }
+        
+        .welcome-message h1 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 2.2em;
+            color: #00ffcc;
+            text-shadow: 0 0 15px #00ffcc, 0 0 30px #ff00cc;
+            animation: teleportIn 1s ease-in-out, glitch 1s linear infinite;
+        }
+        
+        @keyframes teleportIn {
+            0% { opacity: 0; transform: scale(0.5); filter: blur(10px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px, 0) skew(0deg); }
+            4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+            62% { transform: translate(0, 0) skew(5deg); }
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00ffcc;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.6);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo img {
+            height: 60px;
+            animation: pulseLogo 2s infinite ease-in-out;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(255, 0, 204, 0.8);
+        }
+        
+        .logo img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.8);
+        }
+        
+        @keyframes pulseLogo {
+            0%, 100% { filter: brightness(100%); }
+            50% { filter: brightness(120%); }
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: #00ffcc;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #00ffcc;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #ff00cc;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .nav-links a:hover::before, .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .galaxy-toggle {
+            background: linear-gradient(45deg, #00ffcc, #ff00cc);
+            color: #000;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+        
+        .galaxy-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.5);
+        }
+        
+        main {
+            margin-top: 120px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            transform: translateZ(0);
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0, 255, 204, 0.4);
+            backdrop-filter: blur(8px);
+        }
+        
+        .section-title {
+            font-size: 3em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ff00cc;
+            text-shadow: 0 0 15px #ff00cc, 0 0 30px #00ffcc;
+            animation: glitch 2s linear infinite;
+        }
+        
+        .menu-section, .drinks-section, .desserts-section, .offers-section, .contact-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            perspective: 1000px;
+        }
+        
+        .menu-item, .drink-item, .dessert-item, .offer-item, .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #00ffcc;
+            backdrop-filter: blur(12px);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            transform: rotateY(0deg);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+        
+        .menu-item:hover, .drink-item:hover, .dessert-item:hover, .offer-item:hover, .contact-item:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 15px 40px rgba(0, 255, 204, 0.5);
+            border-color: #ff00cc;
+        }
+        
+        .menu-item::before, .drink-item::before, .dessert-item::before, .offer-item::before, .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .menu-item:hover::before, .drink-item:hover::before, .dessert-item:hover::before, .offer-item:hover::before, .contact-item:hover::before {
+            left: 100%;
+        }
+        
+        .menu-item img, .drink-item img, .dessert-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover img, .drink-item:hover img, .dessert-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .menu-item h3, .drink-item h3, .dessert-item h3, .offer-item h3, .contact-item h3 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+        }
+        
+        .menu-item p, .drink-item p, .dessert-item p, .offer-item p, .contact-item p {
+            opacity: 0.8;
+            margin-bottom: 15px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        .price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #ff00cc;
+            text-shadow: 0 0 5px #ff00cc;
+        }
+        
+        .offers-section h2, .contact-section h2 {
+            font-size: 2.5em;
+            color: #ffff00;
+            text-shadow: 0 0 15px #ffff00;
+            margin-bottom: 30px;
+        }
+        
+        /* Formulario de contacto */
+        .contact-item form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-item input, .contact-item textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #00ffcc;
+            border-radius: 8px;
+            padding: 10px;
+            color: #00ffcc;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        
+        .contact-item input:focus, .contact-item textarea:focus {
+            border-color: #ff00cc;
+            box-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
+            outline: none;
+        }
+        
+        .contact-item button {
+            background: linear-gradient(45deg, #00ffcc, #ff00cc);
+            color: #000;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+        
+        .contact-item button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.5);
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 25px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 2px solid #00ffcc;
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+        
+        /* Animaciones de entrada */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px) rotateY(-10deg); }
+            to { opacity: 1; transform: translateX(0) rotateY(0deg); }
+        }
+        
+        .menu-item, .drink-item, .dessert-item, .offer-item, .contact-item {
+            animation: slideIn 0.7s ease-out forwards;
+        }
+        
+        .menu-item:nth-child(2), .drink-item:nth-child(2), .dessert-item:nth-child(2), .offer-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3), .drink-item:nth-child(3), .dessert-item:nth-child(3) { animation-delay: 0.4s; }
+        .menu-item:nth-child(4), .drink-item:nth-child(4), .dessert-item:nth-child(4) { animation-delay: 0.6s; }
+        
+        /* Constelaciones interactivas */
+        .constellation {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffffff;
+            animation: constellationFade 2s ease-out forwards;
+        }
+        
+        @keyframes constellationFade {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-message">
+        <h1>Sabores del Cosmos</h1>
+    </div>
+    
+    <div class="cosmic-planets">
+        <div class="planet planet1"></div>
+        <div class="planet planet2"></div>
+        <div class="planet planet3"></div>
+        <div class="meteor" style="animation-delay: 0s; top: 10%;"></div>
+        <div class="meteor" style="animation-delay: 1s; top: 30%;"></div>
+        <div class="meteor" style="animation-delay: 2s; top: 50%;"></div>
+    </div>
+    
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logotipo.png" alt="McDonald's Futurista Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#drinks">Bebidas</a></li>
+                <li><a href="#desserts">Postres</a></li>
+                <li><a href="#offers">Ofertas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><button class="galaxy-toggle" onclick="toggleGalaxyMode()">Modo Galaxia</button></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="menu" class="menu-section">
+            <h2 class="section-title">Menú</h2>
+            <div class="menu-item">
+                <img src="im1.png" alt="Big Mac Futurista">
+                <h3>Big Mac Futurista</h3>
+                <p>Clásico reinventado con IA para el relleno perfecto. Carne sintética y salsa cuántica.</p>
+                <div class="price">Q46.50</div>
+            </div>
+            <div class="menu-item">
+                <img src="im2.png" alt="McNuggets Neon">
+                <h3>McNuggets Neon</h3>
+                <p>Nuggets que brillan en la oscuridad. Perfectos para noches cibernéticas.</p>
+                <div class="price">Q34.80</div>
+            </div>
+            <div class="menu-item">
+                <img src="im3.png" alt="Papas Voladoras">
+                <h3>Papas Voladoras</h3>
+                <p>Patatas fritas con propulsores anti-gravedad. ¡No caen nunca!</p>
+                <div class="price">Q23.20</div>
+            </div>
+            <div class="menu-item">
+                <img src="im4.png" alt="McFlurry Cósmico">
+                <h3>McFlurry Cósmico</h3>
+                <p>Helado con partículas estelares comestibles y sabor a galaxia.</p>
+                <div class="price">Q27.00</div>
+            </div>
+        </section>
+        
+        <section id="drinks" class="drinks-section">
+            <h2 class="section-title">Bebidas</h2>
+            <div class="drink-item">
+                <img src="bebida1.png" alt="Coca-Cola Estelar">
+                <h3>Coca-Cola Estelar</h3>
+                <p>Refresco burbujeante con un toque de energía cósmica.</p>
+                <div class="price">Q15.50</div>
+            </div>
+            <div class="drink-item">
+                <img src="bebida2.png" alt="Batido Nebulosa">
+                <h3>Batido Nebulosa</h3>
+                <p>Batido cremoso con sabores que giran como una galaxia.</p>
+                <div class="price">Q19.30</div>
+            </div>
+            <div class="drink-item">
+                <img src="bebida3.png" alt="Café Intergaláctico">
+                <h3>Café Intergaláctico</h3>
+                <p>Café con un boost de cafeína para viajar a la velocidad de la luz.</p>
+                <div class="price">Q17.75</div>
+            </div>
+            <div class="drink-item">
+                <img src="bebida4.png" alt="Agua Lunar">
+                <h3>Agua Lunar</h3>
+                <p>Agua purificada con un brillo refrescante de la luna.</p>
+                <div class="price">Q11.60</div>
+            </div>
+        </section>
+        
+        <section id="desserts" class="desserts-section">
+            <h2 class="section-title">Postres</h2>
+            <div class="dessert-item">
+                <img src="postre1.png" alt="Tarta Estelar">
+                <h3>Tarta Estelar</h3>
+                <p>Tarta con capas de sabores galácticos y un toque de brillo comestible.</p>
+                <div class="price">Q30.95</div>
+            </div>
+            <div class="dessert-item">
+                <img src="postre2.png" alt="Donut Neón">
+                <h3>Donut Neón</h3>
+                <p>Donut con glaseado fluorescente que ilumina tu paladar.</p>
+                <div class="price">Q19.30</div>
+            </div>
+            <div class="dessert-item">
+                <img src="postre3.png" alt="Helado de Órbita">
+                <h3>Helado de Órbita</h3>
+                <p>Helado suave con remolinos de sabores interplanetarios.</p>
+                <div class="price">Q23.20</div>
+            </div>
+            <div class="dessert-item">
+                <img src="postre4.png" alt="Galleta Cósmica">
+                <h3>Galleta Cósmica</h3>
+                <p>Galleta crujiente con trozos de chocolate estelar.</p>
+                <div class="price">Q15.50</div>
+            </div>
+        </section>
+        
+        <section id="offers" class="offers-section">
+            <h2>Ofertas Especiales del Cosmos</h2>
+            <div class="offer-item">
+                <h3>Combo Galáctico</h3>
+                <p>Big Mac Futurista + Papas Voladoras + Coca-Cola Estelar por solo Q69.75. ¡Una explosión de sabor interestelar!</p>
+            </div>
+            <div class="offer-item">
+                <h3>Pack Nebulosa</h3>
+                <p>McNuggets Neon + Batido Nebulosa + Tarta Estelar por Q58.05. ¡Perfecto para exploradores cósmicos!</p>
+            </div>
+        </section>
+        
+        <section id="contacto" class="contact-section">
+            <h2>Contáctanos</h2>
+            <div class="contact-item">
+                <h3>Estación Cósmica</h3>
+                <form>
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="email" placeholder="Correo Electrónico" required>
+                    <textarea placeholder="Mensaje" rows="4" required></textarea>
+                    <button type="submit">Enviar Señal</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 McDonald's Futurista. Todos los derechos cibernéticos reservados.</p>
+    </footer>
+    
+    <script>
+        // Efecto de scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Efecto de partículas interactivas
+        document.addEventListener('mousemove', (e) => {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            particle.style.width = '8px';
+            particle.style.height = '8px';
+            particle.style.background = 'radial-gradient(circle, #00ffcc, transparent)';
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '999';
+            particle.style.animation = 'float 1.5s ease-out forwards';
+            particle.style.boxShadow = '0 0 10px #00ffcc';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 1500);
+        });
+        
+        // Efecto parallax suave
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.menu-section, .drinks-section, .desserts-section, .offers-section, .contact-section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const offset = rect.top / window.innerHeight;
+                section.style.transform = `translateY(${offset * 20}px)`;
+            });
+        });
+        
+        // Modo galaxia
+        function toggleGalaxyMode() {
+            document.body.classList.toggle('galaxy-mode');
+        }
+        
+        // Constelaciones interactivas
+        document.addEventListener('click', (e) => {
+            const constellationPoints = 5;
+            const radius = 50;
+            for (let i = 0; i < constellationPoints; i++) {
+                const angle = (Math.PI * 2 * i) / constellationPoints;
+                const x = e.clientX + Math.cos(angle) * radius;
+                const y = e.clientY + Math.sin(angle) * radius;
+                const star = document.createElement('div');
+                star.className = 'constellation';
+                star.style.left = x + 'px';
+                star.style.top = y + 'px';
+                document.body.appendChild(star);
+                setTimeout(() => star.remove(), 2000);
+            }
+        });
+        
+        // Crear meteoritos dinámicos
+        function createMeteor() {
+            const meteor = document.createElement('div');
+            meteor.className = 'meteor';
+            meteor.style.top = `${Math.random() * 100}%`;
+            meteor.style.animationDelay = `${Math.random() * 3}s`;
+            document.body.appendChild(meteor);
+            setTimeout(() => meteor.remove(), 3000);
+        }
+        
+        setInterval(createMeteor, 2000);
+    </script>
+</body>
+</html>
